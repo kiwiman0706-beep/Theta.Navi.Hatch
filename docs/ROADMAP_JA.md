@@ -77,6 +77,7 @@ Google Navigation SDKを主経路とする。OpenStreetMap（OSM）版、CarPlay
 | G01 | 複数ルート（いわゆる5ルート）を並べて比較・選択 | Routes API の computeAlternativeRoutes（最大3本）に、条件違い（有料優先・一般道優先・距離優先など）の計算を足して最大5本程度を一覧。選んだルートは route token でSDKの案内へ渡す | P4。利用者の要望（Google マップに無い不満点）。Routes API 有効化済み。token が使えるSDK版（8.x）への更新が前提か要確認 |
 | G02 | 高速道路で次のSA・PAを一覧（距離・到着見込み・施設） | ルートの経路沿いを Places API (New) の Search Along Route で「サービスエリア・パーキングエリア」を検索し、進行方向の先にあるものだけ距離順に一覧。タブレットに表示、車側は次の1〜2件だけ | P4。要望。施設・営業時間はデータ取得時刻を表示。SA/PAの種別が取れない場合は名前で判定し、推定と明示 |
 | G03 | 高速と一般道の取り違えを手動で切替 | 「今は高速／一般道」ボタンをタブレットに置く。押したら、現在地近くの並走道路を Roads API で確認し、高速回避の有無を切り替えて経路を再計算させる（SDKの現在地そのものは書き換えられない） | P4/P6研究。要望。Navigation SDK は位置の注入不可のため、完全な手動切替は保証できない。効果を実車で確認してから採用 |
+| G04 | 航空写真・3D表示をワンタップで切替 | タブレットに「地図／航空写真／地形」「2D／3D」ボタン。GoogleMap.setMapType（NORMAL・SATELLITE・HYBRID・TERRAIN）、建物の立体表示（setBuildingsEnabled）、Cameraの傾き。車側は案内中の見やすさを優先し、切替を許すか設定で選ぶ | P3。要望。NavigationViewで航空写真が使えるか・車側（NavigationViewForAuto）で効くかを実機確認。Google Earth風のフォトリアル3D（Photorealistic 3D Tiles／Maps 3D SDK）はNavigation SDKの地図では使えないので、使うならタブレットの閲覧専用画面として別に評価 |
 | L01 | 車位置と端末位置の比較 | CarSensorsのCarHardwareLocationとLocationManager GPSを別系列で収集 | P0。0.2.1診断追加、GPSアンテナの物理的由来は断定しない |
 | L02 | SDKが使う位置を確認 | RoadSnappedLocationProviderの出力を第三系列として比較、適切に購読解除 | P6。出力位置の観測と入力位置の差替えは別 |
 | L03 | トンネル・低精度・GPSロスト | 位置時刻/更新間隔/精度/道路吸着結果を観測。古い位置を現在地と扱わない | P6。根拠なく車速補正済みと表示しない |
